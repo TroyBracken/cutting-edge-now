@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SectionHeading } from "@/components/SectionHeading";
-import { businessExpertise, ministryExpertise } from "@/lib/site";
+import { Icon, type IconName } from "@/components/Icons";
+import { Container, CtaBand, SectionHeading } from "@/components/Ui";
+import { businessExpertise, ministryExpertise, profileHighlights } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -9,39 +9,62 @@ export const metadata: Metadata = {
     "Learn about Fred Adams and The Cutting Edge Now — forty years of leadership development, organizational consulting, and manufacturing expertise.",
 };
 
+function highlightIcon(name: (typeof profileHighlights)[number]["icon"]): IconName {
+  switch (name) {
+    case "graduation":
+      return "graduation";
+    case "ribbon":
+      return "ribbon";
+    default: {
+      const exhaustive: never = name;
+      return exhaustive;
+    }
+  }
+}
+
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-navy-950 py-20 text-white md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-400">
+      <section className="bg-navy-950 py-16 text-white md:py-24">
+        <Container>
+          <p className="text-xs font-semibold tracking-[0.22em] text-teal-400 uppercase">
             About Us
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight md:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl tracking-tight md:text-6xl">
             Four decades of servant leadership and organizational excellence
           </h1>
-        </div>
-      </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-16 lg:grid-cols-5">
+          <div className="mt-14 grid items-start gap-12 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <div className="sticky top-28 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 p-10 text-white">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-teal-600/20 text-3xl font-serif text-teal-400">
-                  FA
+              <div className="rounded-2xl border border-white/10 bg-navy-900/70 p-8">
+                <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-teal-400/70 bg-navy-950 shadow-[0_0_0_6px_rgba(20,184,166,0.12)]">
+                  <span className="font-serif text-4xl text-teal-300">FA</span>
                 </div>
-                <h2 className="mt-6 font-serif text-2xl">Fred Adams</h2>
-                <p className="mt-1 text-sm text-teal-400">CEO & Operating Manager</p>
-                <ul className="mt-6 space-y-2 text-sm text-slate-300">
-                  <li>MBA, Consulting & Organizational Leadership — Regent University</li>
-                  <li>BS, Business Administration — California Baptist University</li>
-                  <li>Honorary Doctorate, Biblical Studies — The Rock Bible College</li>
+                <h2 className="mt-6 text-center font-serif text-3xl">Fred Adams</h2>
+                <p className="mt-1 text-center text-sm text-teal-400">
+                  CEO & Operating Manager
+                </p>
+                <ul className="mt-8 space-y-5 border-t border-white/10 pt-6">
+                  {profileHighlights.map((item) => (
+                    <li key={item.title} className="flex gap-3">
+                      <span className="mt-0.5 text-teal-400">
+                        <Icon name={highlightIcon(item.icon)} className="h-5 w-5" />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-white">
+                          {item.title}
+                        </span>
+                        <span className="mt-0.5 block text-sm text-slate-400">
+                          {item.detail}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
 
-            <div className="space-y-6 leading-relaxed text-slate-600 lg:col-span-3">
+            <div className="space-y-6 text-base leading-relaxed text-slate-200 lg:col-span-3 lg:pt-2">
               <p>
                 Fred Adams is the Operating Manager and CEO of The Cutting Edge Now, LLC.
                 Married for over 40 years with two adult daughters and a grandson, he brings
@@ -68,36 +91,36 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       <section className="bg-slate-50 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
+        <Container>
           <SectionHeading
             eyebrow="Core Values"
             title="Rooted in purpose and integrity"
             description="Our work is guided by the belief that transformative change begins when individuals internalize principles that shape their performance behaviors."
           />
-          <blockquote className="mt-10 rounded-2xl border-l-4 border-teal-600 bg-white p-8 shadow-sm">
-            <p className="font-serif text-xl italic leading-relaxed text-navy-900">
+          <blockquote className="mt-10 rounded-2xl border-l-4 border-teal-600 bg-white p-8 card-shadow">
+            <p className="font-serif text-xl leading-relaxed text-navy-950 italic">
               &ldquo;The word of God is living and active. It is sharper than any sword that
               has two edges. It cuts deep enough to separate soul from spirit.&rdquo;
             </p>
             <footer className="mt-4 text-sm text-slate-500">— Hebrews 4:12 (NIRV)</footer>
           </blockquote>
-        </div>
+        </Container>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-white py-20 md:py-28">
+        <Container>
           <SectionHeading
             eyebrow="Expertise"
             title="Breadth of experience across sectors"
             align="center"
           />
           <div className="mt-14 grid gap-8 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 p-8">
-              <h3 className="font-serif text-xl text-navy-900">Business & Leadership</h3>
+            <div className="rounded-2xl border border-slate-200 p-8 card-shadow">
+              <h3 className="font-serif text-xl text-navy-950">Business & Leadership</h3>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {businessExpertise.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
@@ -107,8 +130,8 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-slate-200 p-8">
-              <h3 className="font-serif text-xl text-navy-900">Ministry & Church</h3>
+            <div className="rounded-2xl border border-slate-200 p-8 card-shadow">
+              <h3 className="font-serif text-xl text-navy-950">Ministry & Church</h3>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {ministryExpertise.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
@@ -119,22 +142,10 @@ export default function AboutPage() {
               </ul>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="bg-navy-900 py-16 text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <h2 className="font-serif text-2xl text-white md:text-3xl">
-            Let&apos;s discuss your project today
-          </h2>
-          <Link
-            href="/contact"
-            className="mt-6 inline-block rounded-full bg-teal-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-teal-500"
-          >
-            Get in Touch
-          </Link>
-        </div>
-      </section>
+      <CtaBand title="Let's discuss your project today" href="/contact" label="Get in Touch" />
     </>
   );
 }

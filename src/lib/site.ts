@@ -12,9 +12,10 @@ export const site = {
 } as const;
 
 export const nav = [
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Government", href: "/government" },
-  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const services = [
@@ -113,4 +114,93 @@ export const manufacturingExpertise = [
   "Adhesive Bond Repair",
   "Aerospace Component Manufacturing",
   "Marine Surface & Underwater Vessel Repair",
+] as const;
+
+export const homeStats = [
+  {
+    stat: "40+",
+    title: "Years",
+    description: "Of trusted leadership development experience",
+    icon: "chart",
+  },
+  {
+    stat: "2",
+    title: "Practice areas",
+    description: "Focused on impact where it matters most",
+    icon: "target",
+  },
+  {
+    stat: "100%",
+    title: "Tailored",
+    description: "Solutions designed for your mission and goals",
+    icon: "person",
+  },
+] as const;
+
+export const processSteps = [
+  {
+    step: "01",
+    title: "Consult & Analyze",
+    description:
+      "We start with a thorough consultation to understand your organization's challenges, culture, and goals.",
+    icon: "search",
+  },
+  {
+    step: "02",
+    title: "Design & Develop",
+    description:
+      "Based on our analysis, we create individualized training and intervention designs tailored to your needs.",
+    icon: "pencil",
+  },
+  {
+    step: "03",
+    title: "Deliver & Transform",
+    description:
+      "We guide participants through practical applications that foster internalized change and improved performance.",
+    icon: "chart",
+  },
+] as const;
+
+export const profileHighlights = [
+  {
+    title: "M.B.A., Consulting & Organizational Leadership",
+    detail: "Regent University",
+    icon: "graduation",
+  },
+  {
+    title: "B.S., Business Administration",
+    detail: "California Baptist University",
+    icon: "graduation",
+  },
+  {
+    title: "Honorary Doctorate, Biblical Studies",
+    detail: "The Rock Bible College",
+    icon: "ribbon",
+  },
+] as const;
+
+export const manufacturingSectors = [
+  {
+    label: "Aerospace",
+    detail: "Jet aircraft composites & adhesive bonds",
+    icon: "plane",
+  },
+  {
+    label: "Marine Surface",
+    detail: "Boat building & repair",
+    icon: "ship",
+  },
+  {
+    label: "Underwater",
+    detail: "Submarine vessel composites",
+    icon: "submarine",
+  },
+] as const;
+
+export const businessReasons = [
+  "Individualized training based on your needs",
+  "40+ years of organizational development experience",
+  "Certified Facilitator of Dialogue & Communication",
+  "Proven servant leadership methodology",
+  "Experience with Fortune 500 and mega-church organizations",
 ] as const;
