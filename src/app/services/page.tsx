@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionHeading } from "@/components/SectionHeading";
+import { DarkWash } from "@/components/Geometry";
+import { Icon, type IconName } from "@/components/Icons";
 import { ServiceCard } from "@/components/ServiceCard";
-import { services } from "@/lib/site";
+import { ButtonLink, Container, SectionHeading } from "@/components/Ui";
+import { processSteps, services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -10,15 +12,30 @@ export const metadata: Metadata = {
     "Business and church consulting, leadership development training, and advanced composite manufacturing process consulting.",
 };
 
+function stepIcon(name: (typeof processSteps)[number]["icon"]): IconName {
+  switch (name) {
+    case "search":
+      return "search";
+    case "pencil":
+      return "pencil";
+    case "chart":
+      return "chart";
+    default: {
+      const exhaustive: never = name;
+      return exhaustive;
+    }
+  }
+}
+
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-navy-950 py-20 text-white md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-400">
+      <DarkWash>
+        <Container className="relative py-20 md:py-28">
+          <p className="text-xs font-semibold tracking-[0.22em] text-teal-400 uppercase">
             Services
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight md:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl tracking-tight md:text-6xl">
             Tailored consulting for organizations that want real results
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-slate-300">
@@ -27,20 +44,16 @@ export default function ServicesPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {services.map((service) => (
-              <Link
-                key={service.slug}
-                href={service.href}
-                className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-teal-400/50 hover:bg-white/5"
-              >
+              <ButtonLink key={service.slug} href={service.href} variant="outline" arrow>
                 {service.title}
-              </Link>
+              </ButtonLink>
             ))}
           </div>
-        </div>
-      </section>
+        </Container>
+      </DarkWash>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-slate-50 py-16 md:py-24">
+        <Container>
           <div className="grid gap-8 md:grid-cols-2">
             {services.map((service) => (
               <ServiceCard
@@ -49,59 +62,47 @@ export default function ServicesPage() {
                 description={service.short}
                 href={service.href}
                 icon={service.icon}
+                layout="feature"
               />
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="bg-slate-50 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="bg-white py-20 md:py-28">
+        <Container>
           <SectionHeading
-            eyebrow="Our Process"
-            title="How we work with you"
+            eyebrow="How We Work With You"
+            title="A disciplined process built around your context"
             align="center"
           />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                title: "Consult & Analyze",
-                description:
-                  "We start with a thorough consultation to understand your organization's challenges, culture, and goals.",
-              },
-              {
-                step: "02",
-                title: "Design & Develop",
-                description:
-                  "Based on our analysis, we create individualized training and intervention designs tailored to your needs.",
-              },
-              {
-                step: "03",
-                title: "Deliver & Transform",
-                description:
-                  "We guide participants through practical applications that foster internalized change and improved performance.",
-              },
-            ].map((item) => (
+          <div className="mt-14 grid gap-10 md:grid-cols-3">
+            {processSteps.map((item) => (
               <div key={item.step} className="text-center">
-                <p className="font-serif text-4xl text-teal-600/30">{item.step}</p>
-                <h3 className="mt-2 font-serif text-xl text-navy-900">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-teal-600/25 text-teal-700">
+                  <Icon name={stepIcon(item.icon)} className="h-7 w-7" />
+                </span>
+                <p className="mt-5 text-sm font-semibold tracking-wide text-teal-700">
+                  {item.step} {item.title}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="py-16 text-center">
-        <div className="mx-auto max-w-2xl px-6">
+      <section className="bg-slate-50 py-16 text-center">
+        <Container>
           <p className="text-slate-600">
             Serving government agencies?{" "}
-            <Link href="/government" className="font-semibold text-teal-600 hover:text-teal-500">
+            <Link href="/government" className="font-semibold text-teal-700 hover:text-teal-600">
               View our contracting codes →
             </Link>
           </p>
-        </div>
+        </Container>
       </section>
     </>
   );

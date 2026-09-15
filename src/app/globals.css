@@ -1,25 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #0a1628;
-  --navy-900: #0f2744;
-  --navy-800: #1a3a5c;
+  --navy-975: #061422;
+  --navy-950: #07182c;
+  --navy-900: #0c2744;
+  --navy-800: #163a5c;
+  --teal-400: #2dd4bf;
   --teal-500: #14b8a6;
   --teal-600: #0d9488;
+  --teal-700: #0f766e;
   --gold-400: #fbbf24;
   --gold-500: #f59e0b;
-  --slate-50: #f8fafc;
-  --slate-100: #f1f5f9;
+  --slate-50: #f6f9fb;
+  --slate-100: #eef3f7;
   --slate-600: #475569;
   --slate-800: #1e293b;
 }
 
 @theme inline {
+  --color-navy-975: var(--navy-975);
   --color-navy-950: var(--navy-950);
   --color-navy-900: var(--navy-900);
   --color-navy-800: var(--navy-800);
+  --color-teal-400: var(--teal-400);
   --color-teal-500: var(--teal-500);
   --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
   --color-gold-400: var(--gold-400);
   --color-gold-500: var(--gold-500);
   --font-sans: var(--font-dm-sans);
@@ -31,11 +37,30 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--slate-50);
   color: var(--slate-800);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 ::selection {
   background: color-mix(in srgb, var(--teal-500) 30%, transparent);
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+}
+
+.card-shadow {
+  box-shadow: 0 18px 50px -28px rgba(7, 24, 44, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
